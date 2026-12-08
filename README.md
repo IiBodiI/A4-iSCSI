@@ -1,114 +1,44 @@
-# Topoloji A · Beş sanal makineli ağ laboratuvarı
+# BMU1301 024 · A4 iSCSI
 
-Server1, SQLite üzerinde çalışan bir HTTP not servisi sunar. Server2 gecelik yedekleri saklar. Client1 ve Client2, Router üzerinden not ekler, okur ve ağı ölçer.
-
-**Kapsam ve durum.** İlk iki görsel aynı gereksinimleri içeriyor. Üçüncü görsel önceki dönemin Web ve FTP rollerini gösteriyor. Bu pakette güncel Server1 ve Server2 rolleri uygulandı. Proje özgürce seçildiği için Server1'de HTTP not servisi kullanıldı. Projeye özel [prova kartları](Rehearsal-Cards.md) hazırlandı. Dersin resmi kartlarının metni paylaşılmadı.
-
-**Doğrulama.** Beş VirtualBox konuğu kuruldu ve sınandı. Router yeniden açıldıktan sonra DROP kuralları etkin kaldı. systemd çöken servisi yeni süreçle başlattı. Server2'deki SQLite yedeği geri yüklenip uygulamadan okundu. Linux ve Windows istemcileri ayrı ayrı not ekleyip listeledi. Her istemci iki profilde de üç indirmeyi tamamladı.
-
-| İstemci ve profil | Ortalama RTT | ICMP kaybı | Ortanca HTTP verimi |
-| --- | ---: | ---: | ---: |
-| Client1 · temiz | 8,229 ms | %0 | 255,600 Mbit/s |
-| Client1 · bozulmuş | 84,459 ms | %3,33 | 2,213 Mbit/s |
-| Client2 · temiz | 4 ms | %0 | 152,809 Mbit/s |
-| Client2 · bozulmuş | 84 ms | %0 | 2,961 Mbit/s |
-
-Client2'nin bozulmuş profildeki 30 ICMP isteğinin tamamı yanıt aldı. Router'ın iki LAN çıkışındaki `tc netem` ayarları ile sayaçları ayrı kayıtlarda görülebilir. Ölçüm sonunda ağ bozulması kaldırıldı. Ana makinedeki Client2 kurulumu Windows 11 Enterprise LTSC değerlendirme sürümünü kullanır. Konuk, etkinleştirmenin 8 Mart 2027'de sona ereceğini bildirdi.
-
-| Makine | İşletim sistemi | Ağ ve IPv4 | Ağ geçidi |
-| --- | --- | --- | --- |
-| Router | Ubuntu Server 24.04 x64 | LAN1 `192.168.101.251/24`, LAN2 `192.168.102.251/24`, VirtualBox NAT üzerinden DHCP | NAT DHCP |
-| Server1 | Ubuntu Server 24.04 x64 | LAN1 `192.168.101.5/24` | `192.168.101.251` |
-| Server2 | Ubuntu Server 24.04 x64 | LAN1 `192.168.101.6/24` | `192.168.101.251` |
-| Client1 | Ubuntu Server 24.04 x64 | LAN2 `192.168.102.5/24` | `192.168.102.251` |
-| Client2 | Windows 11 x64 | LAN2 `192.168.102.6/24` | `192.168.102.251` |
-
-```text
-Server1 ─┐                      ┌─ Client1
-         LAN1 ───── Router ──── LAN2
-Server2 ─┘             │        └─ Client2
-                 VirtualBox NAT
-                       │
-                    Internet
-```
+Server2, 192.168.101.6 adresinde LIO iSCSI hedefini ve NFSv4 paylaşımını sunar. Client1, 256 MiB LUN’u ext4 ile kullanır. Client2, 128 MiB ayrı LUN’u NTFS ile kullanır. Test aygıtları, 96 MiB kesinti LUN’u ve 64 MiB ortak ext4 LUN’udur. Linux iSCSI ve NFS dosya ağaçları ayrı 128 MiB Server2 LUN’una arşivlenir. Windows projesinin dosyaları, Client2 görevi tarafından Server2’ye ayrı bir ZIP arşivi olarak gönderilir.
 
 ## Kurulum
 
-1. Windows ana makinede Oracle VirtualBox 7.2 x64, PowerShell 7.2+ ve Windows OpenSSH istemcisi gerekir. Sanal makinelere toplam 7,25 GiB konuk belleği atanır. Client2 için lisanslı Windows 11 x64 kurulum medyası veya Microsoft değerlendirme ISO'su gerekir. Okulun sağladığı kurulum medyası varsa onu kullanın. [VirtualBox indirmeleri](https://www.virtualbox.org/wiki/Downloads) · [Windows 11 Enterprise değerlendirme medyası](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise)
-2. Paketi açın. `Lab-A` klasöründe PowerShell 7 ile aşağıdaki komutu çalıştırın. Betik Ubuntu imajını Canonical'dan indirir, SHA-256 özetini denetler, dört Linux konuğunu cloud-init ile hazırlar ve Windows kurulum medyasını Client2'ye bağlar. Önceden indirilmiş resmi Ubuntu 24.04 amd64 VMDK için isteğe bağlı `-UbuntuVmdk` kullanılabilir. [Ubuntu imajları](https://cloud-images.ubuntu.com/releases/noble/release/) · [NoCloud veri kaynağı](https://docs.cloud-init.io/en/latest/reference/datasources/nocloud.html)
+1. ZIP’i açın. Paketteki `A4-iSCSI` ve `Lab-A` klasörlerini yan yana bırakın. Windows ana makinesinde VirtualBox, PowerShell 7.2 veya üstü, OpenSSH istemcisi ve Windows 11 kurulum ISO’su gerekir. Paket sanal makine diskleri veya Windows kurulum medyası içermez. PowerShell’de aşağıdaki komutu çalıştırın. Router bu profilde iSCSI kuralları, Windows sertifika yenileme zamanlayıcısı ve `lab-netem` aracıyla kurulur. Eski HTTP not hizmeti bu profilde kurulmaz.
 
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\Build-Lab.ps1 -WindowsIso 'C:\ISO\Windows11-x64.iso' -Start
-```
+   ```powershell
+   .\Lab-A\Build-Lab.ps1 -IscsiProject -WindowsIso 'C:\ISO\Windows11-x64.iso' -Start
+   ```
 
-3. Açılan Client2 konsolunda Windows'u 64 GiB sanal diske kurun ve ilk oturumu tamamlayın. Yerel veya kurum hesabı desteği kullanılan Windows sürümüne göre değişir. Kurulum medyasını çıkarın, `LABFILES` birimini takılı tutun. Konukta Windows PowerShell'i yönetici olarak açın ve aşağıdaki komutları çalıştırın.
+   Client2’de Windows’u kurun. `LABFILES` biriminden `Configure-Client2.ps1` betiğini yönetici PowerShell’inde çalıştırın. Aynı birim Windows iSCSI ve yedek betiklerini de içerir. Mevcut bir labı koruyarak yeni bir kopya kurmak için kullanılmamış `-StatePath`, `-Prefix` ve `-SshPort` değerlerini kullanın. Linux konuk yönetim bağlantıları, kullanılan durum dizinindeki `ssh_config` dosyasındadır.
+2. Server2’ye `targetcli-fb nfs-kernel-server`, Client1’e `open-iscsi nfs-common fio strace`, Server1’e `open-iscsi` kurun. Router, paket kurulum trafiği için DNS ve HTTPS’ye izin verir. Ubuntu paket kaynakları HTTP kullanıyorsa önce bunları HTTPS’ye alın. Server2’de `sudo modprobe iscsi_target_mod` ve `sudo modprobe nfsd` çalıştırın. Modüllerin eksik olduğu çekirdekte `linux-modules-extra-$(uname -r)` paketini kurun. Linux başlatıcı IQN’lerini `/etc/iscsi/initiatorname.iscsi` dosyasından, Windows IQN’sini yönetici PowerShell’inde `Get-InitiatorPort` çıktısından alın. Server2’de ayrı başlatıcı IQN’leriyle `sudo python3 configure-target.py CLIENT1_IQN CLIENT2_IQN SERVER1_IQN` çalıştırın.
+3. Server2’de `/srv/bmu024-nfs` dizinini ölçüm kullanıcısına yazılabilir yapın, `bmu024.exports` dosyasını `/etc/exports.d` altına yerleştirin ve `sudo exportfs -ra` çalıştırın.
+4. Client1’de `sudo bash connect-linux.sh linux` çalıştırın. Yalnız yeni ve boş 256 MiB LUN üzerinde ext4 oluşturun ve `BMU024LINUX` etiketi verin. Aygıtı `/mnt/bmu024-iscsi` altına bağlayın ve labadmin kullanıcısına yazma izni verin. `192.168.101.6:/srv/bmu024-nfs` paylaşımını NFSv4.2 ile `/mnt/bmu024-nfs` altına bağlayın. Windows’ta `client2.ps1` betiğini konuk yöneticisi olarak çalıştırın. Betik hedefi kalıcı olarak kaydeder. Client2’yi yeniden başlatıp `BMU024WIN` biriminin yeniden bağlandığını doğrulayın.
+5. Linux yedeği için `connect-linux.sh backup` ile ayrı hedefe bağlanın. Yalnız yeni ve boş yedek LUN’una ext4 oluşturup `BMU024BACKUP` etiketi verin. `/mnt/bmu024-backup` altına bağlayın ve labadmin kullanıcısına yazma izni verin. Betikleri `/usr/local/sbin/bmu024-connect` ve `/usr/local/sbin/bmu024-backup` adlarıyla yürütülebilir olarak kurun. Birimleri `/etc/systemd/system` altına kopyalayıp `systemctl daemon-reload` ve `systemctl enable --now bmu024-backup.timer` çalıştırın. Geri dönüş kontrolü için Linux test dosyası mevcutken `sudo bmu024-backup --verify` çalıştırın.
+6. Server2’de `check-target.py` dosyasını `sudo install -D -m 0644 check-target.py /usr/local/lib/bmu024/check-target.py` ile kurun. `bmu024-target-monitor.service` dosyasını `/etc/systemd/system` altına kopyalayın. `sudo systemctl daemon-reload` ve `sudo systemctl enable --now bmu024-target-monitor.service` çalıştırın.
+7. `lio-hardening.conf` dosyasını Server2’de `/etc/systemd/system/rtslib-fb-targetctl.service.d/50-bmu024.conf` olarak kurun. `systemctl daemon-reload` ve `systemd-analyze verify rtslib-fb-targetctl.service` çalıştırın. Hedefi yeniden başlatma doğrulamasını istemci yazmaları durduğunda yapın. Ubuntu’nun `targetctl` programı yapılandırmayı yüklerken root yetkisini zorunlu kılar. Ayrı kullanıcıyla çalışan servis hedef izleyicisidir.
 
-```powershell
-$tools = (Get-Volume -FileSystemLabel LABFILES).DriveLetter + ':\'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $tools 'Configure-Client2.ps1')
-```
+## Windows yedeği
 
-   Windows ilk kurulum ekranı ağ erişimi istiyorsa ve `Shift+F10` komut istemi kullanılabiliyorsa `powershell.exe -NoProfile` açıp aynı iki komutla LAN2 adresini ilk oturumdan önce yapılandırın. Router'ın ilk açılışını tamamlamasını bekleyin.
+1. Client2’de `%LOCALAPPDATA%\BMU024Backup` altında projeye özel bir Ed25519 anahtar çifti oluşturun ve `backup-windows.ps1` betiğini buraya kopyalayın. Sunucunun SSH ana bilgisayar anahtarını Server2 konsolundan doğrulayıp aynı dizindeki `known_hosts` dosyasına yazın.
+2. Server2’de anahtarın açık kısmını parolasız, projeye özel `bmu024-winbackup` hesabına tanımlayın. `authorized_keys` satırına `restrict,from="192.168.102.6",command="/usr/local/lib/bmu024/receive-windows-backup.py"` seçeneklerini ekleyin. Alıcıyı belirtilen yola, arşiv dizinini `/srv/bmu024-windows-backup` yoluna kurun. Yalnız bu hesap arşiv dizinine yazabilmelidir. `windows-backup-sshd.conf` dosyasını SSH yapılandırmasının sonundan ekleyin, `sshd -t` ile doğrulayıp SSH yapılandırmasını yeniden yükleyin.
+3. Client2’de kaynak NTFS birimi bağlıyken yedek betiğini çalıştırın. `register-windows-backup.ps1` ile 02.00 görevini kaydedin. Server2’de oluşan `latest.zip` dosyasını geçici bir dizine açın ve kaynak dosyalarla SHA-256 özetlerini karşılaştırın. Görevin çalışması için VM açık ve kaynak birim bağlı olmalıdır.
 
-4. Ana makinede testleri başlatın. Betik dört Linux makinesinin ilk açılışını bekler. Windows istemcisi hazır olduğunda `-IncludeWindows` ile iki ölçüm penceresini eşleştirin.
+## Rehearsal cards and evidence
 
-```powershell
-.\Test-Lab.ps1 -IncludeWindows
-```
+| Card | Check | Evidence |
+| --- | --- | --- |
+| KG-01 | Linux iSCSI disk, ext4 mount and syscall trace | linux-device.txt |
+| KG-02 | Separate Windows LUN and NTFS write/read | windows.txt |
+| KG-03 | NFS and iSCSI comparison, five runs each | measure.csv |
+| KG-04 | Default DROP, iSCSI, NFSv4 and NAT after a reboot | firewall-reboot.txt |
+| KA-01 | iSCSI write interrupted by Router packet drops | interrupt.txt |
+| KA-02 | Scratch LUN mounted by two ext4 instances and checked offline | shared.txt |
+| KA-03 | Five iSCSI writes per network profile | netem-repeat.txt |
+| KA-04 | Nightly backup configured and both restored file trees compared with their sources | backup-full.txt |
 
-   İstendiğinde aşağıdaki komutu **Client2 içinde** çalıştırın. İlk durakta `baseline`, ikinci durakta `impaired` kullanın. Her çalıştırma bitince ana makinedeki betikte Enter'a basın. Sonunda Client2'nin `Documents\Lab-A-evidence` klasöründeki iki metin dosyasını ana makinedeki `state\evidence-*` klasörüne kopyalayın. Windows konsolunda VirtualBox paylaşımlı klasörleri kullanmak için konukta Guest Additions kurulmuş olmalıdır. Alternatif olarak Windows'taki sonuçları ve komutları ekran görüntüsüyle belgeleyebilirsiniz.
+Ek kanıtlar `service.txt` dosyasında izleyicinin systemd özelliklerini ve yeniden başlamasını, `syscalls.txt` dosyasında Client1 tanı işleminin TCP, epoll, iş parçacığı ve dosya çağrılarını gösterir.
 
-```powershell
-$tools = (Get-Volume -FileSystemLabel LABFILES).DriveLetter + ':\'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $tools 'Test-Client2.ps1') -Profile baseline
-```
+On Client1, run `measure.sh` to repeat the paired performance comparison. For a network interruption, connect the `interrupt` LUN, start `interrupt-writer.sh` on Client1 and run `interrupt-router.sh` on Router once writing begins. For the shared experiment, use a fresh `shared-scratch` LUN. Format it once, mount it on both authorized Linux VMs, run the two writes, unmount both copies, log out from one initiator, and run the read-only file-system check from the other. The interrupted and shared experiments use dedicated disposable data.
 
-Ana makine yönetim erişimi için `ssh.exe -F .\state\ssh_config Router`, `Server1`, `Server2` veya `Client1` kullanın. `state` klasörü özel SSH anahtarları ve sanal diskleri içerir. Teslimde ölçüm ve günlük dosyalarını kullanın. Derleme yarıda kesilirse mevcut sanal makineleri koruyarak kullanılmamış bir `-StatePath` ve `-Prefix` seçebilirsiniz. İlk kopya çalışıyorsa ayrıca kullanılmamış bir `-SshPort` seçin.
-
-Desteklenen bir Windows ISO'suyla gözetimsiz kurulum için Linux konuklarını `Build-Lab.ps1 -LinuxOnly -Start` ile başlatın. Ardından `Add-Client2.ps1 -Iso <iso-yolu>` çalıştırın. Client2 açılıp Guest Additions hazır olduğunda kurulum medyasını sanal DVD sürücüsünden çıkarın ve `Test-Lab.ps1 -Client2PasswordFile .\state\client2-password` ile Windows ölçümlerini de ana makineye kaydedin. `client2-password` dosyası konuk parolasını içerir.
-
-## Trafik ve servis
-
-Router üç filtre zincirinde varsayılan `DROP` uygular. Kurallar `/etc/nftables.conf` içinde saklanır. `nftables.service` açılışta bunları yükler. Düşen paketlerin sayacı tutulur ve çekirdek günlükleri hız sınırlı yazılır. Router'ın WAN çıkışında iki LAN ağı kaynak NAT ile maskelenir.
-
-| Akış | İzin |
-| --- | --- |
-| Client1 ve Client2 → Server1 | TCP 8080, ICMP echo |
-| Server1 → Server2, LAN1 içinde | SFTP TCP 22. Server2 yalnızca yedekleme anahtarıyla ve Server1 kaynak adresinden yedek hesabına izin verir. |
-| Router ve dört uç → WAN | İki yapılandırılmış çözücüye UDP/TCP 53, genel adreslere TCP 443 |
-| Client2 → Ubuntu HTTPS sertifika altyapısı | Ubuntu'nun mevcut Let's Encrypt sertifika zincirindeki doğrulama uçlarının çözümlenen IPv4 adreslerine TCP 80. Router adresleri `lab-windows-ca.timer` ile beş dakikada bir yeniler. |
-| Windows ana makine → Router | `127.0.0.1:2225` üzerinden Router TCP 22. Router, Linux konuklarının SSH yönetimine geçit sağlar. |
-| Router WAN DHCP ve yanıt trafiği | DHCP istemcisi ve kurulmuş akışların dönüş trafiği |
-
-Server1'de `lab-notes.service`, `lab-notes` kullanıcısıyla çalışır. Servis hata sonrası iki saniye içinde yeniden başlatılmak üzere yapılandırılır. Bellek sınırı 128 MiB, CPU kotası bir çekirdeğin %80'i, görev sınırı 64'tür. `NoNewPrivileges=yes`, `ProtectSystem=strict`, `PrivateTmp=yes` ve `ProtectHome=yes` birim dosyasındadır. Yazılabilir servis verisi `/var/lib/lab-notes` altındadır.
-
-HTTP uçları `GET /health`, `POST /notes` (örnek gövde `{"text":"Deneme"}`), `GET /notes` ve `GET /payload` (tam 16 MiB) şeklindedir.
-
-## Yedek ve geri dönüş
-
-`lab-notes-backup.timer` her gece 02.00'de (Europe/Istanbul) çalışır. `Persistent=true` kapalıyken kaçırılan çalıştırmayı açılışta telafi eder. Betik SQLite'ın çevrimiçi yedekleme API'siyle tutarlı bir kopya alır. Server2'ye SFTP ile aktarır ve SHA-256 dosyasını en son yayımlar. Tam yedek, Server2'de `/srv/lab-backup/snapshots` altında aynı ada sahip `.sqlite` ve `.sqlite.sha256` çifti olarak görünür.
-
-Server1'de `sudo systemctl start lab-notes-backup.service` ile elle yedek alınabilir. `sudo lab-notes-restore <dosya-adı>` yedeği Server2'den alır, SHA-256 ve `PRAGMA integrity_check` denetimlerinden geçirir. Ayrı bir yerel uygulama örneğinde geri yüklenen SQLite kopyasını açıp `GET /notes` ile sınar. Gerçek bir geri yükleme gerektiğinde aynı komuta `--apply` eklenir. Bu seçenek canlı servisi durdurup veritabanını değiştirir, önceki kopyayı saklar ve yeni kopya sağlık kontrolünü geçemezse önceki kopyayı geri yükler.
-
-## Ölçüm ve çekirdek izi
-
-Her istemci iki profilde aynı Server1 adresine 30 ICMP isteği ve üç HTTP indirmesi yapar. Başarılı indirmeler için HTTP kodu, bayt, saniye, bayt/s ve Mbit/s yazılır. Bir indirme başarısızsa ham çıktıda görünür. Baseline ve impaired sonuçlarını RTT, ICMP kaybı ve başarılı indirmelerin ortanca Mbit/s değeri üzerinden karşılaştırın. Ölçülen artış sanal makine yüküne de bağlıdır. İki çıkış arayüzüne uygulanan 40 ms gecikme gidiş-dönüş için yaklaşık 80 ms ekler. %1 kayıp her yönde ayrı uygulanır. Router betiği, bozulmuş profil ölçümü bitince iki arayüzde de qdisc ayarını kaldırır.
-
-`11-kernel-request-trace.txt` içindeki `strace -f` kaydı bir POST isteğinin ağ ve dosya işlemlerini gösterir. `accept4` gelen bağlantıyı kabul eder. `epoll_wait` dinleme soketindeki hazır olma olayını bekler. `clone` veya `clone3` istek iş parçacığını oluşturur. `openat`, dosya yazma ve eşitleme çağrıları SQLite veritabanını ve günlüğünü gösterir.
-
-## Prova ve kanıt listesi
-
-| Gereksinim | Dosya veya kontrol |
-| --- | --- |
-| Topoloji, rotalar ve NAT | `01-router-addresses-firewall.txt`, `04-firewall-drop-log-and-nat.txt` |
-| systemd ayarları ve süreç arızası | `02-service-settings.txt`, `10-service-restart.txt` |
-| Client1 ve Client2 kullanımı | `03-linux-client-scenario.txt`, `Client2-baseline-*.txt` |
-| Windows İnternet HTTPS ve sertifika doğrulaması | `Client2-internet-https.txt` |
-| Gecikme, kayıp ve verim | `05-client1-baseline.txt`, `06-netem-settings.txt`–`09-netem-cleanup.txt`, iki Client2 ölçüm dosyası |
-| Gecelik zamanlayıcı, Server2 verisi ve geri dönüş | `12-backup-and-timer.txt`–`14-restore-rehearsal.txt` |
-| Sistem çağrıları | `11-kernel-request-trace.txt` |
-| Router yeniden başlatıldıktan sonra kalıcı DROP | `15-router-reboot.txt`–`18-firewall-drop-after-reboot.txt` |
-| Projeye özel KG ve KA prova kartları | [Kartlar ve kanıt eşleştirmesi](Rehearsal-Cards.md) |
-
-İlk açılış sorunu olduğunda SSH çalışıyorsa ilgili konukta `sudo cloud-init status --long`, `sudo journalctl -u cloud-final -b` ve `sudo tail -n 100 /var/log/cloud-init-output.log` ile hata ayrıntılarına bakın. Router ölçümü yarıda kesildiyse `ssh.exe -F .\state\ssh_config Router 'sudo lab-netem off'` ile normal profili geri yükleyin.
+Normal ağ ölçümü için Router’da `sudo lab-netem off` çalıştırın. Client1’de `for i in 1 2 3 4 5; do bash measure-network-profile.sh || break; done` çalıştırın. Router’da `sudo lab-netem on` çalıştırıp Client1 komutunu tekrarlayın. Router sayaçlarını `sudo lab-netem show` ile kaydedin ve test bitince, hata olsa bile, `sudo lab-netem off` ile normal profile dönün.
