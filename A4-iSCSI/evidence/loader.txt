@@ -1,0 +1,24 @@
+Type=oneshot
+Restart=on-failure
+Result=success
+CPUQuotaPerSecUSec=500ms
+MemoryMax=134217728
+User=root
+PrivateTmp=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      256    192.168.101.6:3260      0.0.0.0:*          
+Dec 08 13:41:21 server2 systemd[1]: Starting rtslib-fb-targetctl.service - Restore LIO kernel target configuration...
+Dec 08 13:41:21 server2 target[1743]: No saved config file at /etc/rtslib-fb-target/saveconfig.json, ok, exiting
+Dec 08 13:41:21 server2 systemd[1]: Finished rtslib-fb-targetctl.service - Restore LIO kernel target configuration.
+Dec 08 14:29:50 server2 systemd[1]: Stopping rtslib-fb-targetctl.service - Restore LIO kernel target configuration...
+Dec 08 14:29:51 server2 systemd[1]: rtslib-fb-targetctl.service: Deactivated successfully.
+Dec 08 14:29:51 server2 systemd[1]: Stopped rtslib-fb-targetctl.service - Restore LIO kernel target configuration.
+Dec 08 14:29:51 server2 systemd[1]: Starting rtslib-fb-targetctl.service - Restore LIO kernel target configuration...
+Dec 08 14:29:51 server2 systemd[1]: Finished rtslib-fb-targetctl.service - Restore LIO kernel target configuration.
+active
+unprivileged-loader-exit=255
+/mnt/bmu024-iscsi /dev/sdb ext4   rw,relatime,stripe=2048
+4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe  /mnt/bmu024-iscsi/bmu024-trace.bin

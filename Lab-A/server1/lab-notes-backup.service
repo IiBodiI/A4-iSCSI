@@ -1,0 +1,15 @@
+[Unit]
+Description=Send a consistent notes snapshot to Server2
+Requires=lab-notes.service
+After=network-online.target lab-notes.service
+
+[Service]
+Type=oneshot
+User=lab-notes
+Group=lab-notes
+ExecStart=/usr/local/sbin/lab-notes-backup
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+UMask=0077

@@ -1,0 +1,22 @@
+[Unit]
+Description=BMU024 iSCSI target health monitor
+After=rtslib-fb-targetctl.service network-online.target
+Requires=rtslib-fb-targetctl.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=bmu024-monitor
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /usr/local/lib/bmu024/check-target.py --monitor
+Restart=on-failure
+RestartSec=10s
+MemoryMax=64M
+CPUQuota=20%
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,52 @@
+New iSCSI node [tcp:[hw=,ip=,net_if=,iscsi_if=default] 192.168.101.6,3260,-1 iqn.2026-12.edu.beu:bmu024.linux] added
+Logging in to [iface: default, target: iqn.2026-12.edu.beu:bmu024.linux, portal: 192.168.101.6,3260]
+Login to [iface: default, target: iqn.2026-12.edu.beu:bmu024.linux, portal: 192.168.101.6,3260] successful.
+NAME PATH      SIZE TYPE FSTYPE TRAN
+sdb  /dev/sdb  256M disk        iscsi
+TARGET            SOURCE   FSTYPE OPTIONS
+/mnt/bmu024-iscsi /dev/sdb ext4   rw,relatime,stripe=2048
+tcp: [1] 192.168.101.6:3260,1 iqn.2026-12.edu.beu:bmu024.linux (non-flash)
+openat(AT_FDCWD</home/labadmin>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+openat(AT_FDCWD</home/labadmin>, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/locale-archive>
+openat(AT_FDCWD</home/labadmin>, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3</etc/locale.alias>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_IDENTIFICATION", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_IDENTIFICATION", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_IDENTIFICATION>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_MEASUREMENT", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_MEASUREMENT", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_MEASUREMENT>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_TELEPHONE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_TELEPHONE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_TELEPHONE>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_ADDRESS", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_ADDRESS", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_ADDRESS>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_NAME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_NAME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_NAME>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_PAPER", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_PAPER", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_PAPER>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_MESSAGES>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_MONETARY", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_MONETARY", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_MONETARY>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_COLLATE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_COLLATE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_COLLATE>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_TIME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_TIME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_TIME>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_NUMERIC", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_NUMERIC", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_NUMERIC>
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.UTF-8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD</home/labadmin>, "/usr/lib/locale/C.utf8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_CTYPE>
+openat(AT_FDCWD</home/labadmin>, "/dev/zero", O_RDONLY) = 3</dev/zero>
+openat(AT_FDCWD</home/labadmin>, "/mnt/bmu024-iscsi/bmu024-trace.bin", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3</mnt/bmu024-iscsi/bmu024-trace.bin>
+write(1</mnt/bmu024-iscsi/bmu024-trace.bin>, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 4096) = 4096
+write(1</mnt/bmu024-iscsi/bmu024-trace.bin>, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 4096) = 4096
+write(1</mnt/bmu024-iscsi/bmu024-trace.bin>, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 4096) = 4096
+write(1</mnt/bmu024-iscsi/bmu024-trace.bin>, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 4096) = 4096
+fdatasync(1</mnt/bmu024-iscsi/bmu024-trace.bin>) = 0
+write(2<pipe:[18085]>, "4+0 records in\n4+0 records out\n", 314+0 records in
+4+0 records out
+) = 31
+write(2<pipe:[18085]>, "16384 bytes (16 kB, 16 KiB) copi"..., 5716384 bytes (16 kB, 16 KiB) copied, 0.330874 s, 49.5 kB/s) = 57
+write(2<pipe:[18085]>, "\n", 1
+)         = 1
++++ exited with 0 +++

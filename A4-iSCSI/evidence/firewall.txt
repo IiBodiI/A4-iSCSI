@@ -1,0 +1,27 @@
+lo               UNKNOWN        127.0.0.1/8 
+lan1             UP             192.168.101.251/24 
+lan2             UP             192.168.102.251/24 
+wan              UP             10.0.2.15/24 metric 100 
+net.ipv4.ip_forward = 1
+enabled
+table inet lab_filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "lan2" oifname "lan1" ip saddr @clients ip daddr 192.168.101.5 tcp dport 8080 counter packets 0 bytes 0 accept
+		iifname "lan2" oifname "lan1" ip saddr @clients ip daddr 192.168.101.6 tcp dport 3260 counter packets 9 bytes 524 accept
+		iifname "lan2" oifname "lan1" ip saddr 192.168.102.5 ip daddr 192.168.101.6 tcp dport 2049 counter packets 1 bytes 60 accept
+		iifname "lan2" oifname "lan1" ip saddr @clients ip daddr 192.168.101.5 ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr @dns_servers udp dport 53 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr @dns_servers tcp dport 53 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr != @private_v4 tcp dport 443 counter packets 17 bytes 892 accept
+		iifname "lan2" oifname "wan" ip saddr 192.168.102.6 ip daddr != @private_v4 ip daddr @windows_ca_ipv4 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 509 bytes 30020 limit rate 5/second burst 10 packets log prefix "LAB forward drop: "
+	}
+}
+table ip lab_nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "wan" ip saddr { 192.168.101.0-192.168.102.255 } counter packets 46 bytes 2986 masquerade
+	}
+}

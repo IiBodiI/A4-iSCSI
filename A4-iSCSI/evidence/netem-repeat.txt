@@ -1,0 +1,75 @@
+Baseline
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 493515 bytes 2810 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 265233 bytes 2238 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+2026-12-08T14:14:39+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=3.134796 mean_completion_ms=19.361427
+2026-12-08T14:14:40+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=2.762430 mean_completion_ms=21.990592
+2026-12-08T14:14:41+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=2.604166 mean_completion_ms=23.269000
+2026-12-08T14:14:42+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=2.666666 mean_completion_ms=22.761685
+2026-12-08T14:14:43+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=2.824859 mean_completion_ms=21.556283
+Impaired
+qdisc netem 8003: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8004: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+2026-12-08T14:14:46+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.322788 mean_completion_ms=188.091524
+2026-12-08T14:14:53+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.228623 mean_completion_ms=267.859111
+2026-12-08T14:15:02+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.282605 mean_completion_ms=215.517246
+2026-12-08T14:15:10+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.264830 mean_completion_ms=230.506511
+2026-12-08T14:15:18+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.270123 mean_completion_ms=225.823480
+qdisc netem 8003: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 11236786 bytes 7791 pkt (dropped 21, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8004: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 107566 bytes 1372 pkt (dropped 10, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Cleanup
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0

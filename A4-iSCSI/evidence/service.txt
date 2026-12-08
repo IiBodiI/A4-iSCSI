@@ -1,0 +1,20 @@
+Restart=on-failure
+MainPID=3843
+CPUQuotaPerSecUSec=200ms
+MemoryMax=67108864
+User=bmu024-monitor
+DynamicUser=yes
+PrivateTmp=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+ActiveState=active
+UnitFileState=enabled
+Type=oneshot
+User=
+ActiveState=active
+Dec 08 14:15:43 server2 systemd[1]: Started bmu024-target-monitor.service - BMU024 iSCSI target health monitor.
+Dec 08 14:15:44 server2 python3[3843]: iSCSI TCP listener reachable
+MainPID=4030
+NRestarts=2
+ActiveState=active
+PASS monitor restarted: 3931 -> 4030

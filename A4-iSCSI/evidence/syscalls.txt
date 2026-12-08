@@ -1,0 +1,37 @@
+4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe  /mnt/bmu024-iscsi/bmu024-trace.bin
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 4<UNIX-STREAM:[29642->29643]>, {events=EPOLLIN, data={u32=4, u64=136236362629124}}) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 6<TCP:[29656]>
+9194  connect(6<TCP:[29656]>, {sa_family=AF_INET, sin_port=htons(3260), sin_addr=inet_addr("192.168.101.6")}, 16) = -1 EINPROGRESS (Operation now in progress)
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, {events=EPOLLOUT, data={u32=6, u64=136236362629126}}) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data={u32=6, u64=136236362629126}}], 2, 4937) = 1
+9194  getsockopt(6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data={u32=6, u64=136236362629126}}], 2, 0) = 1
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, 0x7fff2a13e2a4) = 0
+9194  getsockname(6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, {sa_family=AF_INET, sin_port=htons(51960), sin_addr=inet_addr("192.168.102.5")}, [16]) = 0
+9194  getpeername(6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, {sa_family=AF_INET, sin_port=htons(3260), sin_addr=inet_addr("192.168.101.6")}, [16]) = 0
+9194  setsockopt(6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, {events=EPOLLIN, data={u32=6, u64=136236362629126}}) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 2, 0) = 0
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<TCP:[192.168.102.5:51960->192.168.101.6:3260]>, 0x7fff2a13e344) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7be8637cd990, parent_tid=0x7be8637cd990, exit_signal=0, stack=0x7be862fcd000, stack_size=0x7fff80, tls=0x7be8637cd6c0} => {parent_tid=[9214]}, 88) = 9214
+9214  openat(AT_FDCWD</home/labadmin>, "/mnt/bmu024-iscsi/bmu024-trace.bin", O_RDONLY|O_CLOEXEC <unfinished ...>
+9194  epoll_wait(3<anon_inode:[eventpoll]>,  <unfinished ...>
+9214  <... openat resumed>)             = 6</mnt/bmu024-iscsi/bmu024-trace.bin>
+9214  read(6</mnt/bmu024-iscsi/bmu024-trace.bin>, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 16385) = 16384
+9214  read(6</mnt/bmu024-iscsi/bmu024-trace.bin>, "", 1) = 0
+9194  <... epoll_wait resumed>[{events=EPOLLIN, data={u32=4, u64=136236362629124}}], 1, -1) = 1
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7be862fcc990, parent_tid=0x7be862fcc990, exit_signal=0, stack=0x7be8627cc000, stack_size=0x7fff80, tls=0x7be862fcc6c0} => {parent_tid=[9215]}, 88) = 9215
+9194  epoll_wait(3<anon_inode:[eventpoll]>,  <unfinished ...>
+9194  <... epoll_wait resumed>[{events=EPOLLIN, data={u32=4, u64=136236362629124}}], 1, 300000) = 1
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_wait(3<anon_inode:[eventpoll]>, [], 1, 0) = 0
+9194  epoll_ctl(3<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 4<UNIX-STREAM:[29642->29643]>, 0x7fff2a13e454) = 0

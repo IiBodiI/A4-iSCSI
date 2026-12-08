@@ -1,0 +1,43 @@
+Baseline
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 297342749 bytes 215617 pkt (dropped 0, overlimits 0 requeues 4) 
+ backlog 0b 0p requeues 4
+  maxpacket 1494 drop_overlimit 0 new_flow_count 4 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 387659406 bytes 283344 pkt (dropped 0, overlimits 0 requeues 4) 
+ backlog 0b 0p requeues 4
+  maxpacket 1494 drop_overlimit 0 new_flow_count 3 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+2026-12-08T13:52:45+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=2.309468 mean_completion_ms=26.461768
+Impaired
+qdisc netem 8001: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8002: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+2026-12-08T13:52:49+03:00
+192.168.101.6 via 192.168.102.251 dev lan src 192.168.102.5 uid 1000 
+    cache 
+bytes=2097152 mib_per_second=0.242954 mean_completion_ms=243.655521
+qdisc netem 8001: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 2269242 bytes 1579 pkt (dropped 9, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8002: root refcnt 2 limit 1000 delay 40ms loss 1%
+ Sent 27947 bytes 347 pkt (dropped 2, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+Cleanup
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0
+  new_flows_len 0 old_flows_len 0

@@ -1,0 +1,25 @@
+[Unit]
+Description=Lab A notes HTTP service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lab-notes
+Group=lab-notes
+ExecStart=/usr/bin/python3 /opt/lab-a/notes.py
+Restart=on-failure
+RestartSec=2s
+MemoryMax=128M
+CPUQuota=80%
+TasksMax=64
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectHome=yes
+StateDirectory=lab-notes
+StateDirectoryMode=0750
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

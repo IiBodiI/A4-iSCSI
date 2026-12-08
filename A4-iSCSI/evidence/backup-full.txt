@@ -1,0 +1,13 @@
+PASS restore tree /mnt/bmu024-iscsi, files=1
+PASS restore tree /mnt/bmu024-nfs, files=1
+PASS backup and restore
+NEXT                        LEFT LAST PASSED UNIT                ACTIVATES
+Wed 2026-12-09 02:00:00 +03  11h -         - bmu024-backup.timer bmu024-backup.service
+
+1 timers listed.
+Result=success
+ExecMainStatus=0
+bmu024-iscsi/
+bmu024-iscsi/bmu024-trace.bin
+bmu024-nfs/
+bmu024-nfs/bmu024-restore-proof.txt

@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the BMU024 Linux iSCSI volume to a separate Server2 LUN
+After=network-online.target iscsid.service
+Wants=network-online.target iscsid.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bmu024-backup
+TimeoutStartSec=120s
+NoNewPrivileges=yes

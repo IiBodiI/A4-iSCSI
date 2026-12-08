@@ -1,0 +1,40 @@
+BeforeBoot=8bd4fb62-a37c-4026-b142-ca393400a6a9
+AfterBoot=ebfe709a-c60d-49c8-a98f-21af7d95ae4b
+enabled
+active
+table inet lab_filter {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "lan2" oifname "lan1" ip saddr @clients ip daddr 192.168.101.6 tcp dport 3260 counter packets 3 bytes 180 accept
+		iifname "lan2" oifname "lan1" ip saddr 192.168.102.5 ip daddr 192.168.101.6 tcp dport 2049 counter packets 0 bytes 0 accept
+		iifname "lan2" oifname "lan1" ip saddr 192.168.102.6 ip daddr 192.168.101.6 tcp dport 22 counter packets 0 bytes 0 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr @dns_servers udp dport 53 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr @dns_servers tcp dport 53 accept
+		iifname { "lan1", "lan2" } oifname "wan" ip saddr @guests ip daddr != @private_v4 tcp dport 443 counter packets 2 bytes 104 accept
+		iifname "lan2" oifname "wan" ip saddr 192.168.102.6 ip daddr != @private_v4 ip daddr @windows_ca_ipv4 tcp dport 80 counter packets 0 bytes 0 accept
+		counter packets 7 bytes 544 limit rate 5/second burst 10 packets log prefix "LAB forward drop: "
+	}
+}
+table ip lab_nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "wan" ip saddr { 192.168.101.0-192.168.102.255 } counter packets 4 bytes 274 masquerade
+	}
+}
+PASS-iSCSI-3260
+PASS-NFS-2049
+PASS-Linux-SSH-blocked
+PASS-legacy-port-blocked
+PASS-legacy-echo-blocked
+Windows task result=0
+Windows task last run=2026-12-08T14:43:53.0000000+03:00
+Prior Windows archive time=2026-12-08 14:35:53.423835717 +0300
+2026-12-08 14:44:00.879817512 +0300
+Done testing
+PASS-Windows-backup-after-reboot
+Dec 08 14:43:32 router kernel: LAB forward drop: IN=lan2 OUT=lan1 MAC=02:f4:c1:ed:e3:2c:02:b6:91:a9:5b:3d:08:00 SRC=192.168.102.5 DST=192.168.101.6 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=59284 DF PROTO=TCP SPT=45472 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 08 14:43:33 router kernel: LAB forward drop: IN=lan2 OUT=lan1 MAC=02:f4:c1:ed:e3:2c:02:b6:91:a9:5b:3d:08:00 SRC=192.168.102.5 DST=192.168.101.6 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=59285 DF PROTO=TCP SPT=45472 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 08 14:43:34 router kernel: LAB forward drop: IN=lan2 OUT=lan1 MAC=02:f4:c1:ed:e3:2c:02:b6:91:a9:5b:3d:08:00 SRC=192.168.102.5 DST=192.168.101.5 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=53816 DF PROTO=TCP SPT=39786 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 08 14:43:35 router kernel: LAB forward drop: IN=lan2 OUT=lan1 MAC=02:f4:c1:ed:e3:2c:02:b6:91:a9:5b:3d:08:00 SRC=192.168.102.5 DST=192.168.101.5 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=53817 DF PROTO=TCP SPT=39786 DPT=8080 WINDOW=64240 RES=0x00 SYN URGP=0 
+Dec 08 14:43:36 router kernel: LAB forward drop: IN=lan2 OUT=lan1 MAC=02:f4:c1:ed:e3:2c:02:b6:91:a9:5b:3d:08:00 SRC=192.168.102.5 DST=192.168.101.5 LEN=84 TOS=0x00 PREC=0x00 TTL=63 ID=60888 DF PROTO=ICMP TYPE=8 CODE=0 ID=9549 SEQ=1 

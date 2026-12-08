@@ -1,0 +1,8 @@
+[Unit]
+Description=Resolve Windows HTTPS certificate validation endpoints
+Wants=network-online.target
+After=network-online.target nftables.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lab-refresh-windows-ca

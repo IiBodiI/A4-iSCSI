@@ -1,0 +1,58 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208134451
+Username: CLIENT2\labstudent
+RunAs User: CLIENT2\labstudent
+Configuration Name: 
+Machine: CLIENT2 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\labstudent\Documents\bmu024-client2.ps1
+Process ID: 6956
+PSVersion: 5.1.26100.1591
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.1591
+BuildVersion: 10.0.26100.1591
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+
+NodeAddress    : iqn.1991-05.com.microsoft:client2
+ConnectionType : iSCSI
+
+
+
+
+
+TargetNodeAddress    : iqn.2026-12.edu.beu:bmu024.windows
+InitiatorNodeAddress : iqn.1991-05.com.microsoft:client2
+IsConnected          : True
+
+
+
+
+
+Number  : 1
+BusType : iSCSI
+Size    : 134217728
+
+
+
+
+
+DriveLetter     : E
+FileSystem      : NTFS
+FileSystemLabel : BMU024WIN
+
+
+
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          BCF2F141D0C8BF1C695665D044D4F45615A5CC25A20FEFB590C0BAF94325913C       E:\bmu02...
+PASS Windows iSCSI read/write
+**********************
+Windows PowerShell transcript end
+End time: 20261208134518
+**********************

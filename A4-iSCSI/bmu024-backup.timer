@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly BMU024 storage backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Europe/Istanbul
+Persistent=true
+
+[Install]
+WantedBy=timers.target

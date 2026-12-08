@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Lab A notes backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Europe/Istanbul
+Persistent=true
+Unit=lab-notes-backup.service
+
+[Install]
+WantedBy=timers.target

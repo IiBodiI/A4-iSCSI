@@ -1,0 +1,13 @@
+Archive=/srv/bmu024-windows-backup/latest.zip Size=159 Modified=2026-12-08 14:32:25.846843469 +0300
+Entries: bmu024-proof.txt
+Restored SHA-256 bcf2f141d0c8bf1c695665d044d4f45615a5cc25a20fefb590c0baf94325913c
+PASS Windows restore SHA-256
+LogonType=Password
+LastRun=2026-12-08T14:34:14.0000000+03:00
+NextRun=2026-12-09T02:00:00.0000000+03:00
+Result=0
+TimeZone=Turkey Standard Time
+Archive time before=2026-12-08 14:33:25.217841252 +0300
+2026-12-08 14:34:27.606838922 +0300
+e0a82c20265b78e49b9567624a2efe0712c265306dabdf54f5b78670f3d17677  /srv/bmu024-windows-backup/latest.zip
+PASS Windows scheduled backup

@@ -1,0 +1,17 @@
+New iSCSI node [tcp:[hw=,ip=,net_if=,iscsi_if=default] 192.168.101.6,3260,-1 iqn.2026-12.edu.beu:bmu024.backup] added
+Logging in to [iface: default, target: iqn.2026-12.edu.beu:bmu024.backup, portal: 192.168.101.6,3260]
+Login to [iface: default, target: iqn.2026-12.edu.beu:bmu024.backup, portal: 192.168.101.6,3260] successful.
+NAME PATH      SIZE TYPE FSTYPE TRAN
+sde  /dev/sde  128M disk        iscsi
+Created symlink /etc/systemd/system/timers.target.wants/bmu024-backup.timer → /etc/systemd/system/bmu024-backup.timer.
+NEXT                        LEFT LAST PASSED UNIT                ACTIVATES
+Wed 2026-12-09 02:00:00 +03  12h -         - bmu024-backup.timer bmu024-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe  /mnt/bmu024-iscsi/bmu024-trace.bin
+4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe  /tmp/tmp.MxXBW6p2Hp/restored.bin
+PASS backup and restore
+Result=success
+ExecMainStatus=0
+-rw------- 1 labadmin labadmin 20480 Dec  8 13:54 /mnt/bmu024-backup/latest.tar
